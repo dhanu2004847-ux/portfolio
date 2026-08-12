@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R. Dhanushan | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#070816;
+  --card:#111327;
+  --pink:#ff2ea6;
+  --cyan:#2de2ff;
+  --amber:#ffb703;
+  --indigo:#6c63ff;
+  --text:#f5f5f5;
+  --muted:#b8b8c8;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+h1,h2,h3,h4{
+  font-family:'Syne',sans-serif;
+}
+
+canvas#particles{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+.loader{
+  position:fixed;
+  inset:0;
+  background:#050510;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9999;
+  transition:1s;
+}
+
+.loader.fade{
+  opacity:0;
+  visibility:hidden;
+}
+
+.loader h1{
+  font-size:3rem;
+  background:linear-gradient(90deg,var(--pink),var(--cyan),var(--amber));
+  -webkit-background-clip:text;
+  color:transparent;
+  background-size:300%;
+  animation:shimmer 6s linear infinite;
+}
+
+.bar{
+  width:220px;
+  height:5px;
+  background:#222;
+  margin-top:20px;
+  overflow:hidden;
+  border-radius:50px;
+}
+
+.bar span{
+  display:block;
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  animation:load 2s forwards;
+}
+
+@keyframes load{
+  to{width:100%;}
+}
+
+.cursor-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--cyan);
+  position:fixed;
+  pointer-events:none;
+  z-index:99999;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 15px var(--cyan);
+}
+
+.cursor-ring{
+  width:40px;
+  height:40px;
+  border:2px solid rgba(255,255,255,.4);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:99998;
+  transform:translate(-50%,-50%);
+}
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:20px 7%;
+  backdrop-filter:blur(16px);
+  z-index:100;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.nav-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:1.4rem;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+nav ul{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+}
+
+section{
+  padding:100px 7%;
+}
+
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:60px;
+}
+
+.hero h1{
+  font-size:5rem;
+  line-height:1;
+  margin:20px 0;
+  background:linear-gradient(90deg,var(--pink),var(--cyan),var(--amber),var(--pink));
+  background-size:300%;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:shimmer 8s linear infinite;
+}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+@keyframes shimmer{
+  from{background-position:0%;}
+  to{background-position:300%;}
+}
+
+.btns{
+  margin-top:35px;
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:14px 28px;
+  border-radius:50px;
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+  transition:.4s;
+}
+
+.primary{
+  background:linear-gradient(90deg,var(--pink),var(--indigo));
+}
+
+.secondary{
+  border:1px solid rgba(255,255,255,.2);
+}
+
+.secondary:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+.floating-card{
+  width:360px;
+  height:430px;
+  background:rgba(17,19,39,.8);
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,.08);
+  margin:auto;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+  animation:floatCard 7s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+  0%,100%{
+    transform:rotateY(-7deg) rotateX(4deg) translateY(0px);
+  }
+  50%{
+    transform:rotateY(7deg) rotateX(-4deg) translateY(-15px);
+  }
+}
+
+.initials{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--cyan));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3rem;
+  font-weight:800;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:2;
+}
+
+.ripple{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  border:2px solid rgba(45,226,255,.3);
+  border-radius:50%;
+  animation:ripple 5s linear infinite;
+}
+
+.ripple:nth-child(2){animation-delay:1.5s;}
+.ripple:nth-child(3){animation-delay:3s;}
+
+@keyframes ripple{
+  from{
+    width:160px;
+    height:160px;
+    opacity:1;
+  }
+  to{
+    width:420px;
+    height:420px;
+    opacity:0;
+  }
+}
+
+.section-title{
+  font-size:3rem;
+  margin-bottom:50px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+}
+
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:25px;
+  padding:35px;
+  backdrop-filter:blur(10px);
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.skill{
+  margin-bottom:20px;
+}
+
+.skill-top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.bar-wrap{
+  height:12px;
+  background:rgba(255,255,255,.08);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  transition:1.5s;
+}
+
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:30px;
+}
+
+.project{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:25px;
+  padding:35px;
+  position:relative;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.project:hover{
+  transform:translateY(-10px);
+}
+
+.project::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,var(--pink),var(--cyan),var(--amber));
+  transition:.6s;
+}
+
+.project:hover::before{
+  left:0;
+}
+
+.project p{
+  color:var(--muted);
+  line-height:1.7;
+  margin:15px 0;
+}
+
+.tags{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.tags span{
+  padding:8px 12px;
+  background:rgba(255,255,255,.08);
+  border-radius:20px;
+  font-size:.85rem;
+}
+
+.repo-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:22px;
+  padding:10px 20px;
+  border-radius:50px;
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+  font-size:.9rem;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  transition:.35s;
+}
+
+.repo-link:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+  background:rgba(45,226,255,.08);
+  transform:translateX(4px);
+}
+
+.marquee{
+  overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  padding:25px 0;
+  margin-top:60px;
+}
+
+.track{
+  display:flex;
+  width:max-content;
+  animation:marquee 20s linear infinite;
+}
+
+.track div{
+  margin-right:70px;
+  font-size:1.2rem;
+}
+
+@keyframes marquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+.contact{
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.contact h2{
+  font-size:3rem;
+}
+
+.contact p{
+  color:var(--muted);
+  margin:20px 0 35px;
+}
+
+.links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.links a{
+  padding:14px 24px;
+  border-radius:40px;
+  text-decoration:none;
+  color:white;
+  background:rgba(255,255,255,.08);
+}
+
+footer{
+  text-align:center;
+  padding:40px;
+  color:rgba(255,255,255,.5);
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.typing-cursor{
+  display:inline-block;
+  width:2px;
+  background:var(--cyan);
+  margin-left:3px;
+  animation:blink .8s step-end infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:25px;
+  margin-top:60px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:25px;
+  padding:30px 20px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+  transition:.4s;
+}
+
+.stat-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--cyan);
+}
+
+.stat-number{
+  font-family:'Syne',sans-serif;
+  font-size:2.6rem;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.stat-label{
+  color:var(--muted);
+  margin-top:8px;
+  font-size:.95rem;
+  letter-spacing:.5px;
+}
+
+@media(max-width:900px){
+  .hero,.grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:3.5rem;
+  }
+
+  .btns{
+    justify-content:center;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="loader">
+  <h1>Loading Portfolio</h1>
+  <div class="bar"><span></span></div>
+</div>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">DHANUSHAN</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+
+  <div class="reveal">
+    <h4 style="color:#2de2ff;"><span id="typed"></span><span class="typing-cursor">&nbsp;</span></h4>
+    <h1>R. Dhanushan</h1>
+
+    <p>
+      Passionate Software Engineering undergraduate at NSBM Green University
+      with hands-on experience in backend development, REST APIs,
+      Java, Python, and collaborative software engineering projects.
+    </p>
+
+    <div class="btns">
+      <a href="#projects" class="btn primary">View Projects</a>
+      <a href="#contact" class="btn secondary">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="floating-card reveal">
+
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+
+    <div class="initials">RD</div>
+
+  </div>
+
+</section>
+
+<section id="about">
+
+  <h2 class="section-title reveal">About Me</h2>
+
+  <div class="grid">
+
+    <div class="card reveal">
+      <p>
+        I am pursuing a BSc (Hons) in Software Engineering at NSBM Green University.
+        My focus areas include Java programming, Python development,
+        full-stack engineering, backend systems, and APIs.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <p>
+        I completed my traineeship at Bank of Ceylon where I gained practical
+        experience in customer service, financial documentation,
+        and professional operational workflows.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat-card">
+      <div class="stat-number" data-count="3">0</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="8">0</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="1">0</div>
+      <div class="stat-label">Industry Traineeship</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="100">0</div>
+      <div class="stat-label">% Committed</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="skills">
+
+  <h2 class="section-title reveal">Technical Skills</h2>
+
+  <div class="skills">
+
+    <div class="card reveal">
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>Java</span>
+          <span>90%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="90%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>Python</span>
+          <span>85%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="85%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>JavaScript</span>
+          <span>80%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="80%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card reveal">
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>Spring Boot</span>
+          <span>88%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="88%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>REST APIs</span>
+          <span>84%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="84%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>MySQL</span>
+          <span>82%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="82%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card reveal">
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>Git &amp; GitHub</span>
+          <span>85%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="85%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>Docker</span>
+          <span>70%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="70%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>Postman</span>
+          <span>80%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="80%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card reveal">
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>C# / .NET</span>
+          <span>78%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="78%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>ASP.NET Core</span>
+          <span>75%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="75%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top">
+          <span>React &amp; TypeScript</span>
+          <span>72%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="fill" data-width="72%"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="projects">
+
+  <h2 class="section-title reveal">Projects</h2>
+
+  <div class="projects">
+
+    <div class="project reveal">
+      <h3>TalentIQ</h3>
+
+      <p>
+        AI-powered recruitment and talent management platform built on a
+        modular clean-architecture .NET backend (Identity, Candidate,
+        Recruitment, Interview, Notification, and Analytics modules), with
+        Google Gemini AI integration for automated resume analysis, skill
+        matching, and interview question generation. Frontend built with
+        React, TypeScript, and Tailwind CSS; data layer on SQL Server with
+        Azure Blob Storage for file handling and full xUnit test coverage.
+      </p>
+
+      <div class="tags">
+        <span>C#</span>
+        <span>ASP.NET Core</span>
+        <span>React</span>
+        <span>TypeScript</span>
+        <span>SQL Server</span>
+        <span>Gemini AI</span>
+        <span>xUnit</span>
+      </div>
+
+      <a href="https://github.com/TalentIq-team/talentIQ" target="_blank" class="repo-link">View Repository →</a>
+    </div>
+
+    <div class="project reveal">
+      <h3>PhotoConnect</h3>
+
+      <p>
+        Photography booking and portfolio platform developed using
+        Java, Spring Boot, REST APIs, PostgreSQL, Cloudinary,
+        and GitHub collaboration workflows.
+      </p>
+
+      <div class="tags">
+        <span>Java</span>
+        <span>Spring Boot</span>
+        <span>REST API</span>
+        <span>PostgreSQL</span>
+        <span>Cloudinary</span>
+      </div>
+
+      <a href="https://github.com/Kaarthiraghav/PhotoConnect" target="_blank" class="repo-link">View Repository →</a>
+    </div>
+
+    <div class="project reveal">
+      <h3>Campus Lost & Found</h3>
+
+      <p>
+        Web-based lost and found management platform with item posting,
+        claim requests, RESTful APIs, and MySQL database operations.
+      </p>
+
+      <div class="tags">
+        <span>Java</span>
+        <span>MySQL</span>
+        <span>GitHub</span>
+        <span>Spring Boot</span>
+      </div>
+
+      <a href="https://github.com/dhanu2004847-ux/ignite" target="_blank" class="repo-link">View Repository →</a>
+    </div>
+
+  </div>
+
+  <div class="marquee">
+    <div class="track">
+      <div>NSBM Green University</div>
+      <div>Bank of Ceylon</div>
+      <div>Spring Boot</div>
+      <div>GitHub</div>
+      <div>Cloudinary</div>
+      <div>REST APIs</div>
+      <div>TalentIQ</div>
+      <div>ASP.NET Core</div>
+      <div>Gemini AI</div>
+
+      <div>NSBM Green University</div>
+      <div>Bank of Ceylon</div>
+      <div>Spring Boot</div>
+      <div>GitHub</div>
+      <div>Cloudinary</div>
+      <div>REST APIs</div>
+      <div>TalentIQ</div>
+      <div>ASP.NET Core</div>
+      <div>Gemini AI</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="contact">
+
+  <div class="card contact reveal">
+
+    <h2>Contact Me</h2>
+
+    <p>
+      Open for internships, collaborations, and software engineering opportunities.
+    </p>
+
+    <div class="links">
+      <a href="mailto:dhanu2004847@gmail.com">Email</a>
+      <a href="https://github.com/dhanu2004847-ux" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/dhanushan-ravindran-68011435a/" target="_blank">LinkedIn</a>
+      <a href="tel:+94721418136">Call</a>
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 R. Dhanushan • Animated Portfolio Website
+</footer>
+
+<script>
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.querySelector('.loader').classList.add('fade');
+  },1800);
+});
+
+const dot=document.querySelector('.cursor-dot');
+const ring=document.querySelector('.cursor-ring');
+
+window.addEventListener('mousemove',(e)=>{
+  dot.style.left=e.clientX+'px';
+  dot.style.top=e.clientY+'px';
+
+  setTimeout(()=>{
+    ring.style.left=e.clientX+'px';
+    ring.style.top=e.clientY+'px';
+  },60);
+});
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+resize();
+
+window.addEventListener('resize',resize);
+
+const particles=[];
+
+for(let i=0;i<100;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    vx:(Math.random()-.5),
+    vy:(Math.random()-.5),
+    size:Math.random()*3+1,
+    color:['#ff2ea6','#2de2ff','#ffb703','#6c63ff'][Math.floor(Math.random()*4)]
+  });
+}
+
+function animate(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach((p,i)=>{
+
+    p.x+=p.vx;
+    p.y+=p.vy;
+
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle=p.color;
+    ctx.fill();
+
+    for(let j=i+1;j<particles.length;j++){
+
+      const p2=particles[j];
+      const dist=Math.hypot(p.x-p2.x,p.y-p2.y);
+
+      if(dist<120){
+        ctx.beginPath();
+        ctx.moveTo(p.x,p.y);
+        ctx.lineTo(p2.x,p2.y);
+        ctx.strokeStyle='rgba(255,255,255,.08)';
+        ctx.stroke();
+      }
+    }
+
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+const reveals=document.querySelectorAll('.reveal');
+
+const observer=new IntersectionObserver((entries)=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+      entry.target.classList.add('active');
+    }
+
+  });
+
+},{threshold:0.2});
+
+reveals.forEach(el=>observer.observe(el));
+
+const fills=document.querySelectorAll('.fill');
+
+const skillObserver=new IntersectionObserver((entries)=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+
+      fills.forEach(fill=>{
+        fill.style.width=fill.dataset.width;
+      });
+
+    }
+
+  });
+
+},{threshold:0.4});
+
+document.querySelectorAll('.skills').forEach(el=>{
+  skillObserver.observe(el);
+});
+
+const roles=[
+  'Software Engineering Undergraduate',
+  'Backend Developer',
+  'Java & Spring Boot Enthusiast',
+  'REST API Builder'
+];
+
+const typedEl=document.getElementById('typed');
+let roleIndex=0,charIndex=0,deleting=false;
+
+function typeLoop(){
+
+  const current=roles[roleIndex];
+
+  if(!deleting){
+    charIndex++;
+    typedEl.textContent=current.slice(0,charIndex);
+
+    if(charIndex===current.length){
+      deleting=true;
+      setTimeout(typeLoop,1600);
+      return;
+    }
+  }else{
+    charIndex--;
+    typedEl.textContent=current.slice(0,charIndex);
+
+    if(charIndex===0){
+      deleting=false;
+      roleIndex=(roleIndex+1)%roles.length;
+    }
+  }
+
+  setTimeout(typeLoop,deleting?40:80);
+}
+
+typeLoop();
+
+const statNumbers=document.querySelectorAll('.stat-number');
+
+const statObserver=new IntersectionObserver((entries)=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting && !entry.target.dataset.counted){
+
+      entry.target.dataset.counted='true';
+      const target=parseInt(entry.target.dataset.count,10);
+      let current=0;
+      const step=Math.max(1,Math.ceil(target/60));
+
+      const tick=()=>{
+        current+=step;
+        if(current>=target){
+          entry.target.textContent=target;
+        }else{
+          entry.target.textContent=current;
+          requestAnimationFrame(tick);
+        }
+      };
+
+      requestAnimationFrame(tick);
+    }
+
+  });
+
+},{threshold:0.4});
+
+statNumbers.forEach(el=>statObserver.observe(el));
+
+</script>
+
+</body>
+</html>
